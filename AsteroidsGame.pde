@@ -7,12 +7,7 @@ int gameStatus = 1; //2: Win!; 1: Game in Progress; 0: GameOver
 public void setup() 
 {
   size(1000,1000);
-  ship = new Spaceship();
-  stars = new ArrayList<Star>();
-  bullets = new ArrayList<Bullet>();
-  asteroids = new ArrayList<Asteroid>();
-  for(int i=0;i<200;i++){stars.add(new Star());}
-  for(int i=0;i<50;i++){asteroids.add(new Asteroid());}
+  restart();
 }
 
 public void draw() 
@@ -59,13 +54,24 @@ public void draw()
   }
 }
 
+public void restart(){
+  gameStatus = 1;
+  ship = new Spaceship();
+  stars = new ArrayList<Star>();
+  bullets = new ArrayList<Bullet>();
+  asteroids = new ArrayList<Asteroid>();
+  for(int i=0;i<200;i++){stars.add(new Star());}
+  for(int i=0;i<50;i++){asteroids.add(new Asteroid());}
+  loop();
+}
+
 public void keyPressed(){
   if(key=='w'||keyCode == UP) direction[0]=true;
   if(key=='a'||keyCode == LEFT) direction[1]=true;
   if(key=='s'||keyCode == DOWN) direction[2]=true;
   if(key=='d'||keyCode == RIGHT) direction[3]=true;
-  if(key==' ') direction[4]=true;
-  if(key=='r') ship.hyperspace();
+  if(key==' ') ship.hyperspace();
+  if(key=='r') restart();
 }
 
 public void mousePressed(){if(direction[4]!=true)direction[4]=true;}
@@ -77,5 +83,4 @@ public void keyReleased(){
   if(key=='a'||keyCode == LEFT) direction[1]=false;
   if(key=='s'||keyCode == DOWN) direction[2]=false;
   if(key=='d'||keyCode == RIGHT) direction[3]=false;
-  if(key==' ') direction[4]=false;
 }
